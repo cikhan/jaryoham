@@ -690,6 +690,12 @@ function qCard(i) {
   </div>`;
 }
 
+function rerenderClient() {
+  const y = window.scrollY;
+  render();
+  requestAnimationFrame(() => window.scrollTo(0, y));
+}
+
 function isComplete(idx) {
   return ((ui.clientFiles[idx] || []).length > 0) || !!ui.clientDone[idx];
 }
@@ -707,7 +713,7 @@ function bindClientFiles() {
         ui.clientFiles[idx].push({ name: f.name, size: f.size, bytes });
       }
       ui.clientDone[idx] = true;
-      render();
+      rerenderClient();
     });
   });
 }
@@ -1033,7 +1039,7 @@ document.addEventListener('click', async e => {
     if (ui.clientFiles[idx]) {
       ui.clientFiles[idx].splice(n, 1);
       if (!ui.clientFiles[idx].length) delete ui.clientDone[idx];
-      render();
+      rerenderClient();
     }
     return;
   }
@@ -1123,7 +1129,7 @@ document.addEventListener('change', e => {
   if (t.matches('[data-act="client-done"]')) {
     const idx = Number(t.dataset.idx);
     ui.clientDone[idx] = t.checked;
-    render();
+    rerenderClient();
     return;
   }
 });
