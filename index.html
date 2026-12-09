@@ -3,21 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>자료함 — 고객 자료, 카톡 링크 하나로</title>
-<meta name="description" content="1인 에이전시·프리랜서를 위한 고객 자료 수집 도구. 필요한 서류만 골라 카톡 링크로 요청하고, 미제출 항목은 독촉 문구까지 자동으로. 클라이언트는 앱 설치·로그인 없이 파일을 올립니다.">
+<title>자료함 — 고객 자료, 링크 하나로</title>
+<meta name="description" content="1인 에이전시·프리랜서를 위한 고객 자료 수집 도구. 필요한 서류만 골라 링크로 요청하고, 미제출 항목은 이메일·카톡으로 자동 독촉합니다. 클라이언트는 로그인 없이 파일을 올립니다.">
 <meta name="theme-color" content="#2f5bea">
-<meta property="og:title" content="자료함 — 고객 자료, 카톡 링크 하나로">
+<meta property="og:title" content="자료함 — 고객 자료, 링크 하나로">
 <meta property="og:description" content="자료 요청·수집·독촉을 한 곳에서. 클라이언트는 로그인 없이 링크로 제출.">
 <meta property="og:type" content="website">
 <link rel="stylesheet" href="./styles.css">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232f5bea'/%3E%3Cpath d='M6 8.5A1.5 1.5 0 0 1 7.5 7h3l1.5 1.5h4.5A1.5 1.5 0 0 1 18 10v6a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 16z' fill='none' stroke='white' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E">
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div class="boot">자료함을 불러오는 중… / Loading Jaryoham…</div></div>
 <div id="modalRoot"></div>
 <div id="printArea"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<noscript><p style="padding:24px;font-family:sans-serif">이 도구를 사용하려면 자바스크립트를 켜 주세요.</p></noscript>
+<noscript><p style="padding:24px;font-family:sans-serif">이 도구를 사용하려면 자바스크립트를 켜 주세요. / Please enable JavaScript.</p></noscript>
+
+<!-- Supabase 설정(선택): 여기에 값을 채우면 사이트 전체가 서버 모드로 동작합니다.
+     설정 화면에서 입력한 값(localStorage)이 이 값보다 우선합니다. -->
+<script>
+  window.JARYOHAM_CONFIG = window.JARYOHAM_CONFIG || {
+    SUPABASE_URL: '',
+    SUPABASE_ANON_KEY: ''
+  };
+</script>
+<script src="./i18n.js"></script>
+<script src="./supabase-client.js"></script>
 <script src="./app.js"></script>
 </body>
 </html>
